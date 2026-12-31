@@ -1,0 +1,9 @@
+# Copyright (c) 2026
+# SPDX-License-Identifier: MIT
+
+if SHIELD_40PLUS
+
+config ZMK_KEYBOARD_NAME
+    default "40Plus"
+
+endif

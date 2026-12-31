@@ -1,0 +1,35 @@
+
+manifest:
+  remotes:
+    # Official ZMK firmware repository.
+    - name: zmkfirmware
+      url-base: https://github.com/zmkfirmware
+
+    # RGB LED widget module repository.
+    # This module is used to control the XIAO BLE onboard RGB LED.
+    - name: caksoylar
+      url-base: https://github.com/caksoylar
+
+  projects:
+    # ZMK firmware itself.
+    # Keep v0.3 because the current 40Plus build is already stable with ZMK v0.3.
+    - name: zmk
+      remote: zmkfirmware
+      revision: v0.3
+      import: app/west.yml
+
+    # RGB LED widget module.
+    # This enables Bluetooth connection status, battery status,
+    # and optional layer indication using a 3-channel RGB LED.
+    #
+    # Important:
+    # zmk-rgbled-widget version should match the ZMK version.
+    # If revision: v0.3 does not exist or causes build errors,
+    # use the revision recommended by the module README for ZMK v0.3.
+    - name: zmk-rgbled-widget
+      remote: caksoylar
+      revision: v0.3
+
+  self:
+    # This repository's config directory.
+    path: config

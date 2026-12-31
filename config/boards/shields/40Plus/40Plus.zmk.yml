@@ -1,0 +1,9 @@
+file_format: "1"
+id: 40plus
+name: 40Plus
+type: shield
+url: https://github.com/kazu-mamedaifuku/40plus
+requires:
+  - xiao
+features:
+  - keys
