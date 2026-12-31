@@ -43,6 +43,17 @@ The shield overlay maps 40 logical positions in row-major order to the 5×8 scan
 - The overlay specifies `diode-direction = "col2row"` with active-high columns and pulled-down rows.
 - For a diode-equipped matrix, the documented direction is **Column → Switch → Diode → Row**, with the diode cathode/marked end toward Row.
 
+## Prebuilt firmware (no local build required)
+
+A ready-to-flash firmware file can be downloaded from the [GitHub Releases page](../../releases) **once a verified release is published**.
+
+1. Download the `.uf2` file for **40Plus / Seeed Studio XIAO nRF52840 BLE** from the release assets.
+2. Put the XIAO into UF2 bootloader mode (typically by double-pressing its reset switch).
+3. Copy the `.uf2` file to the bootloader drive and wait for the device to restart.
+4. Test key input, Bluetooth pairing, the dedicated Bluetooth tactile switch, and layer switching.
+
+Only flash firmware intended for this board and shield. **No prebuilt firmware release has been verified as published in this README.** If no release is available, use the GitHub Actions build artifact after confirming the build succeeded.
+
 ## Firmware and build
 
 The repository uses the following configuration:
@@ -150,10 +161,7 @@ config/west.yml ZMK and module revisions
 config/boards/shields/40Plus/ Custom shield and matrix definition
 zephyr/module.yml Zephyr module metadata
 build.yaml Board/shield build matrix
-images/40Plus-Keymap.svg Keymap diagram
 README.md Project documentation
-LICENSE MIT License
-LICENSE-ja.md Japanese translation of MIT License
 ```
 
 ## Troubleshooting
@@ -216,6 +224,17 @@ Hardware design files (PCB, case, and other mechanical designs) are **not covere
 - NFC端子は`CONFIG_NFCT_PINS_AS_GPIOS=y`でGPIOとして利用します。
 - `40Plus.overlay`はアクティブHighの列出力、プルダウン付き行入力を定義しています。
 - ダイオード実装時の想定方向は **Column → Switch → Diode → Row**（カソードの線側がRow）。
+
+### ビルド済みファームウェア（ローカルビルド不要）
+
+動作確認済みのファームウェアが公開されたら、[GitHub Releases](../../releases)からダウンロードできます。
+
+1. ReleaseのAssetsから、**40Plus / Seeed Studio XIAO nRF52840 BLE**用の`.uf2`をダウンロードします。
+2. XIAOをUF2ブートローダーモードにします（通常はリセットスイッチを素早く2回押します）。
+3. 表示されたブートローダードライブに`.uf2`をコピーし、再起動を待ちます。
+4. キー入力、Bluetoothペアリング、専用BTタクトスイッチ、レイヤー切替を確認します。
+
+**現時点でReleaseの公開済み・動作確認済みUF2は、このREADMEでは保証していません。** Releaseがない場合は、GitHub Actionsのビルド成功を確認して成果物を利用してください。異なるボード・シールド用のUF2は書き込まないでください。
 
 ### ファームウェアとビルド
 
@@ -306,7 +325,6 @@ config/west.yml ZMK・モジュールのバージョン
 config/boards/shields/40Plus/ シールド・マトリクス定義
 zephyr/module.yml Zephyrモジュール定義
 build.yaml ビルド対象
-images/40Plus-Keymap.svg キーマップ図
 README.md プロジェクト概要
 LICENSE MIT License原文
 LICENSE-ja.md MIT License日本語参考訳
