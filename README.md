@@ -100,14 +100,14 @@ Notable default-layer bindings:
 
 ### Combos
 
-Key positions are zero-based:
+The letters match the combo markers in the keymap diagram above. Press both keys together.
 
-| Positions | Action |
-| --- | --- |
-| 32 + 33 | `LANG2` |
-| 33 + 34 | `LANG1` |
-| 31 + 32 | Left Alt |
-| 35 + 34 | Momentary function layer (Layer 1) |
+| Combo | Keys (default layer) | Action |
+| --- | --- | --- |
+| A | `LGUI` + `MO 2` | Left Alt |
+| B | `MO 2` + `Space (LT 3)` | `LANG2` |
+| C | `Space (LT 3)` + `Backspace` | `LANG1` |
+| D | `Enter (LT 2)` + `Backspace` | Momentary function layer (Layer 1) |
 
 The first three combos explicitly use a 50 ms timeout. The fourth uses the firmware's default combo timeout.
 
@@ -263,14 +263,16 @@ Hardware design files (PCB, case, and other mechanical designs) are **not covere
 
 通常レイヤーでは、`&mo 2`が数字レイヤー、`&lt 3 SPACE`がSpace／ナビゲーション、`&lt 2 ENTER`がEnter／数字レイヤー、`&mo 4`が専用タクトスイッチに割り当てられています。`&mt LSHFT Z`と`&mt RSHFT SLASH`はMod-Tapです。
 
-#### コンボ（位置番号は0始まり）
+#### コンボ
 
-| 位置 | 動作 |
-|---|---|
-| 32 + 33 | `LANG2` |
-| 33 + 34 | `LANG1` |
-| 31 + 32 | 左Alt |
-| 35 + 34 | Layer 1を押している間有効 |
+上のキーマップ図にあるA〜Dのマーカーと対応しています。2つのキーを同時に押します。
+
+| Combo | キーの組み合わせ（通常レイヤー） | 動作 |
+|---|---|---|
+| A | `LGUI` + `MO 2` | 左Alt |
+| B | `MO 2` + `Space (LT 3)` | `LANG2` |
+| C | `Space (LT 3)` + `Backspace` | `LANG1` |
+| D | `Enter (LT 2)` + `Backspace` | Layer 1を押している間有効 |
 
 最初の3コンボはタイムアウト50ms、4つ目は明示指定なしです。
 
