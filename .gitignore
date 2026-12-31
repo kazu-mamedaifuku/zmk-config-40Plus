@@ -1,0 +1,13 @@
+
+# macOS
+.DS_Store
+
+# ZMK / build artifacts
+build/
+zephyr/
+.modules/
+.west/
+
+# Editors
+.vscode/
+.idea/
