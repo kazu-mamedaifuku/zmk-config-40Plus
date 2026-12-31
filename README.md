@@ -9,8 +9,6 @@
 
 The design has **39 main typing keys plus one dedicated tactile switch for Bluetooth management**: 40 physical switches in total. The 40th switch is not a conventional keyboard key switch. It activates a Bluetooth control layer while held.
 
-> This README describes the configuration files supplied for the project. Firmware build success and behavior on the latest physical unit have not been independently verified.
-
 ## Hardware
 
 | Item | Specification |
@@ -148,7 +146,7 @@ The configuration enables the XIAO BLE onboard RGB LED via `zmk-rgbled-widget` a
 | Layer-change indicator | `CONFIG_RGBLED_WIDGET_SHOW_LAYER_CHANGE=y` |
 | Pointing behaviors | `CONFIG_ZMK_POINTING=y` |
 
-The comments in `40Plus.conf` describe intended indicators: Bluetooth connected (blue), advertising (yellow), disconnected (red); battery high (green), medium (yellow), low (red); and cyan blinks for layer changes. **Actual indication behavior depends on the widget implementation and should be verified on hardware.** The older commented-out 20%/5% thresholds are not active.
+The comments in `40Plus.conf` describe intended indicators: Bluetooth connected (blue), advertising (yellow), disconnected (red); battery high (green), medium (yellow), low (red); and cyan blinks for layer changes. The exact indication behavior depends on the widget implementation.
 
 ## Repository structure
 
@@ -162,6 +160,7 @@ config/boards/shields/40Plus/ Custom shield and matrix definition
 zephyr/module.yml Zephyr module metadata
 build.yaml Board/shield build matrix
 README.md Project documentation
+images/40Plus-Keymap.svg Keymap diagram
 ```
 
 ## Troubleshooting
@@ -171,10 +170,6 @@ README.md Project documentation
 - **Unexpected Bluetooth device name:** Confirm `CONFIG_ZMK_KEYBOARD_NAME="40Plus"`, the flashed UF2, and host-side saved pairing records before considering any reset.
 - **RGB indication missing:** Check `CONFIG_RGBLED_WIDGET`, the `rgbled_adapter` shield, the widget revision, and the GitHub Actions log.
 - **Keymap Editor mismatch:** Compare `40Plus.json` position order with the bindings in `40Plus.keymap`; display labels do not override bindings.
-
-## Notes
-
-This README replaces the historical development notes as the concise project reference. The configuration files remain the source of truth for firmware behavior. Git history can retain prior documentation without keeping old memo files in the repository root.
 
 ## License
 
@@ -192,8 +187,6 @@ Hardware design files (PCB, case, and other mechanical designs) are **not covere
 ## 日本語
 
 **40Plus**は、Seeed Studio XIAO nRF52840 BLEとZMKを使用するコンパクトなBluetoothキーボードです。**メイン39キー＋Bluetooth操作専用タクトスイッチ1個**の計40スイッチ構成です。40番目は通常のキースイッチではなく、押している間Bluetooth操作レイヤーを有効にします。
-
-> 以下は提供された設定ファイルと設計者の説明を基にした仕様です。最新ビルドの成功と実機の全機能は独立検証していません。
 
 ### ハードウェア
 
@@ -312,7 +305,7 @@ Hardware design files (PCB, case, and other mechanical designs) are **not covere
 | レイヤー変更表示 | `CONFIG_RGBLED_WIDGET_SHOW_LAYER_CHANGE=y` |
 | ポインティング機能 | `CONFIG_ZMK_POINTING=y` |
 
-設定ファイルのコメントでは、Bluetooth接続済み=青、広告中=黄、未接続=赤、バッテリー高=緑・中=黄・低=赤、レイヤー変更時=シアン点滅を意図しています。**実際の色・点滅回数はモジュールと実機で要確認です。** コメントアウトされた古い20%/5%しきい値は使われません。
+設定ファイルのコメントでは、Bluetooth接続済み=青、広告中=黄、未接続=赤、バッテリー高=緑・中=黄・低=赤、レイヤー変更時=シアン点滅を意図しています。表示動作の詳細は使用するモジュールの実装に依存します。
 
 ### リポジトリ構成
 
@@ -328,6 +321,7 @@ build.yaml ビルド対象
 README.md プロジェクト概要
 LICENSE MIT License原文
 LICENSE-ja.md MIT License日本語参考訳
+images/40Plus-Keymap.svg キーマップ図
 ```
 
 ### トラブルシューティング
@@ -344,6 +338,6 @@ LICENSE-ja.md MIT License日本語参考訳
 
 Copyright (c) 2026 Kz
 
-本プロジェクトはMIT LicenseのZMK Firmwareを利用します。ZMK側の著作権表示（該当する場合の`Copyright](https://github.com/zmkfirmware/zmk)を利用します。ZMK側の著作権表示（該当する場合の`Copyright) (c) 2024 The ZMK Contributors`など）は各権利者に帰属します。`zmk-rgbled-widget`などの外部コンポーネントにも各自のライセンスが適用されます。
+本プロジェクトはMIT Licenseの[ZMK Firmware](https://github.com/zmkfirmware/zmk)を利用します。ZMK側の著作権表示（該当する場合の`Copyright (c) 2024 The ZMK Contributors`など）は各権利者に帰属します。`zmk-rgbled-widget`などの外部コンポーネントにも各自のライセンスが適用されます。
 
 PCB・ケースなどのハードウェア設計データには、明示的に指定しない限り本コード用MIT Licenseは適用されず、別途ライセンスを定めます。
